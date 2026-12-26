@@ -151,7 +151,7 @@ const AYAR = {
       ani:"Artık tamamen buradaydım. Seninle aynı şehirde olmanın keyfini çıkarmaya başladık: buluşmalar, dışarı çıkmalar, evine davetlerin... Arkadaşlarınla tanıştım. Birbirimizin arkadaşı olduğumuzu hissettiğim en net zamanlardan birisiydi bu dönem, çünkü kafamı dağıtmak için de seninle çıkıyordum, seni özlediğimde de... Her duyguyu paylaşabildiğimizi anladım." },
     { ay:7, yer:"Öğretmenler Günü", tabela:"24 KASIM", cicek:"kokina", foto:["7.ay","7.ay1"],
       ani:"Bunlar 7. ayımızın fotoğrafları. O ay Öğretmenler Günü'ydü: dünyanın en güzel, en tatlı, en akıllı, en iyi kalpli öğretmeni sensin. Bana sevgiyi, aşkı öğreten biricik sevgilim. Bazen seni sinirlendirsem de, seni çileden çıkarsam da, benim her şeyim sensin." },
-    { ay:8, yer:"Bugün", tabela:"BUGÜN", cicek:"kardelen", foto:["8.ay","8.ay1","8.ay2"],
+    { ay:8, yer:"Bugün", tabela:"BUGÜN", cicek:"anahtarlik", foto:["8.ay","8.ay1","8.ay2"],
       ani:"Bu ay hem ben annemle babama anlattım hem de sen ailene, kuzenlerine anlattın. Yani artık ilişkimiz ailelerimizin gözünde de ciddiye bindi. Filiz ablayla oturma sözü aldık, tanışma sözü yani." }
   ],
   kelebekler: [
@@ -230,11 +230,12 @@ function cicekYap(bas,pal,sapH){ const hw=bas[0].length, w=Math.max(hw,5)+1, h=b
     for(let j=0;j<sapH;j++){ const r=SAP[j%5]; for(let i=0;i<5;i++){ if(r[i]==='g') px(x,sx+i,bas.length+j,'#3f8a3f'); if(r[i]==='l') px(x,sx+i,bas.length+j,'#62b257'); } }
     x.drawImage(sprite(bas,pal),((w-hw)>>1)+(f?1:0)-(f?0:0),0); out.push(cerceve(c,'#2b3a2b')); }
   return out; }
+const ANAHTARLIK_PAL={"a": "#f4c84a", "A": "#b98a22", "p": "#e7a6e6", "P": "#c272c6", "q": "#fbdcf7", "y": "#ffe07a", "t": "#8fd8c8", "T": "#4fa89a", "w": "#ffffff", "W": "#d8d0f2", "b": "#a9c8f4", "B": "#7f9fdc", "g": "#23a05a", "s": "#a8f0c0", "K": "#1f7a3d", "k": "#3fae62"}, BUKET=["....pp.qpp.....", "...pPpppPpww...", "..tppyppqwWww..", ".tTtppPpywwwb..", ".ttTtqpptbbBb..", "..wwgtpgsbbb...", "...w.gsgsg.....", "......gsg......", ".KK...KKK...KK.", "KkkK..KkK..KkkK", "KkkkKKKkKKKkkkK", ".KKkkkKkKkkkKK.", "...KKKKkKKK....", ".....gsKsg.....", "....gsgKksg....", "....sg.gKkgs...", "...gs.sg.Kk.g..", "...w..w...K.w.."];
 const CICEK={
   papatya:cicekYap(['.w.w.','wwyww','.yYy.','wwyww','.w.w.'],{w:'#ffffff',y:'#ffd23f',Y:'#f0a81c'},6),
   kadife:cicekYap(['.ooo.','oOyOo','OoOoO','oOyOo','.ooo.'],{o:'#f6932a',O:'#d9600f',y:'#ffc94a'},6),
   kasimpati:cicekYap(['.pPpPp.','pPqpqPp','PqpypqP','pPqpqPp','.pPpPp.'],{p:'#d77fca',P:'#a8509f',q:'#f6c1ea',y:'#ffe07a'},6),
-  kardelen:KARDELENYAP(),
+  anahtarlik:ANAHTARLIKYAP(), buket:BUKETYAP(),
   kokina:cicekYap(['..r.l..','.rRl.r.','l.rlrR.','.llglr.','rRlgl..','.r.g.l.'],{r:'#e0303c',R:'#ff8a8a',l:'#2f7a3f',g:'#215a30'},4)
 };
 const KEL_RENK=[['#f47fb0','#ffd0e3'],['#6fb8f2','#d2ecff'],['#f6b24a','#ffe6ae'],['#a88bf0','#e2d6ff'],['#5fcf8a','#d0f5dc'],['#7fd4f2','#ffffff']];
@@ -325,7 +326,7 @@ const OGLAN=[oglanCiz(false),oglanCiz(true)];                                   
 const WORLD=3540, MH=150, MB=150;
 const DX=i=>300+i*400, KX=i=>130+i*400, OX=3400;
 const KIS0=2845, KIS1=3245;   // karlı bölüm
-const bolge=x=> x<1700?'papatya': x<2100?'kadife': x<2500?'kasimpati': (x>=KIS0&&x<KIS1&&((x/6|0)%2))?'kardelen':'kokina';
+const bolge=x=> x<1700?'papatya': x<2100?'kadife': x<2500?'kasimpati': (x>=KIS0&&x<KIS1&&((x/6|0)%2))?'buket':'kokina';
 const zemTip=x=> x<1295?'kaldirim': x<1690?'tas': x<2112?'kum': x<KIS1-20?'kaldirim':'kum';
 const DENIZ=[[1690,2112,['#3f8fbd','#55a8cc','#74c2d6','#a5e0e0']],[KIS1,WORLD,['#5d5796','#8f6aa0','#cf8793','#f3b98f']]];
 
@@ -598,7 +599,8 @@ function kisCanli(t,kam){ if(kam>KIS1+60||kam+VW<KIS0-20) return; const Y=GY-MB;
 function karYagdir(t,kam,a,b){ const X0=2790,L=540; if(kam>X0+L||kam+VW<X0) return; for(let i=a;i<b;i++){ const on=i>=170, wx=X0+(((rnd(i*1.9)*L-t*(on?9:5)+Math.sin(t*.8+i)*5)%L)+L)%L, sx=Math.round(wx-kam); if(sx<0||sx>VW) continue;
     if(rnd(i*5.5+.3)>Math.min(1,(wx-X0-14)/90,(X0+L-10-wx)/90)) continue; const v=on?30:12+rnd(i+77)*13, y=Math.round((rnd(i*3.1+9)*VH+t*v)%(VH+4))-2, n=on||i%6===0?2:1; g.fillStyle=(!on&&i%3===0)?'#d3e0f6':'#ffffff'; g.fillRect(sx,y,n,n); } }
 
-function KARDELENYAP(){ return [0,1].map(f=>{ const c=mk(11,13),x=X(c); x.drawImage(sprite(['..ggg....','.g...g...','.g...g...','.g.......','.g.......','.g.......','l.g......','l.g..l...','.lg.l....','.lgll....','..gl.....'],{g:'#4c9a4a',l:'#7cc66a'}),0,1); x.drawImage(sprite(['.www.','wwwww','wwWww','wWwWw','w.w.w'],{w:'#ffffff',W:'#a8dc9c'}),3+f,4); return cerceve(c,'#3d5f86'); }); }
+function ANAHTARLIKYAP(){ return [0].map(()=>cerceve(sprite(["......aaa......", ".....a...a.....", ".....a...a.....", "......aAa......"].concat(BUKET),ANAHTARLIK_PAL),'#2b3a2b')); }
+function BUKETYAP(){ return [0,1].map(f=>{ const c=mk(16,18); X(c).drawImage(sprite(BUKET,ANAHTARLIK_PAL),f,0); return cerceve(c,'#2f4f6a'); }); }
 
 const FH=110, FW=2160;
 function uzakYap(){ const cv=mk(FW,FH), c=X(cv);
@@ -728,11 +730,11 @@ hudCiz();
 let notZ=null;
 function notGoster(m){ const n=$('not'); n.textContent=m; n.classList.add('goster'); clearTimeout(notZ); notZ=setTimeout(()=>n.classList.remove('goster'),7000); }
 
-const CAD={papatya:'Papatya',kadife:'Ekim çiçeği',kasimpati:'Kasımpatı',kokina:'Kokina',kardelen:'Kardelen'};
+const CAD={papatya:'Papatya',kadife:'Ekim çiçeği',kasimpati:'Kasımpatı',kokina:'Kokina',anahtarlik:'Çantandaki çiçek anahtarlık'};
 let oncekiDurum='yuru';
 function durakAc(i,tekrar){ const d=AYAR.duraklar[i]; if(!tekrar){ S.gorulen.add(i); hudCiz(); if(d.ay===8) cal([659,659,659,0,659,659,659,0,659,784,523,587,659],.17); else cal([523,659,784]); }
   oncekiDurum=S.durum==='kart'?oncekiDurum:S.durum; S.durum='kart'; tus.sol=tus.sag=false;
-  $('dBaslik').textContent=d.ay+'. Ay · '+d.yer; $('dAlt').textContent='Bu ayın çiçeği: '+CAD[d.cicek]; buyut(CICEK[d.cicek][0],3,$('dCicek')); $('dCicek').style.width=$('dCicek').style.height='';
+  $('dBaslik').textContent=d.ay+'. Ay · '+d.yer; $('dAlt').textContent='Bu ayın çiçeği: '+CAD[d.cicek]; buyut(CICEK[d.cicek][0],d.cicek==='anahtarlik'?2:3,$('dCicek')); $('dCicek').style.width=$('dCicek').style.height='';
   const f=$('dFoto'); f.innerHTML=''; d.foto.forEach(k=>{ if(!IMG[k]) return; const p=document.createElement('div'); p.className='pol'; const im=new Image(); im.src=IMG[k]; p.appendChild(im);
     p.onclick=()=>{ $('buyuk').querySelector('img').src=IMG[k]; $('buyuk').classList.add('acik'); }; f.appendChild(p); });
   $('dAni').textContent=d.ani; $('devam').textContent=(i===AYAR.duraklar.length-1&&!tekrar)?'Biri seni bekliyor →':'Yola devam →';
